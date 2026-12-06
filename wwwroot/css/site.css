@@ -1398,3 +1398,71 @@ body.home-theme-dark .footer-trust span {
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== SEO: Kutahya bolumu, hizmet sayfalari, SSS ===== */
+section[id] { scroll-margin-top: calc(var(--navbar-height) + 8px); }
+
+.seo-intro-section { padding-bottom: calc(var(--section-space) * 0.6); }
+.seo-intro-title { font-size: clamp(1.7rem, 3.2vw, 2.6rem); max-width: 980px; margin-left: auto; margin-right: auto; }
+.seo-intro-content { max-width: 900px; }
+.seo-intro-content p { margin-bottom: 0.75rem; }
+.seo-intro-content a { color: var(--color-primary); font-weight: 600; text-decoration: none; }
+.seo-intro-content a:hover { text-decoration: underline; }
+
+.landing-link-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.8rem 1.6rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.landing-link-card:hover { color: var(--color-text); }
+.landing-link-card .icon-box { width: 58px; height: 58px; font-size: 1.3rem; border-radius: 16px; }
+.landing-link-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--color-text); }
+.landing-link-more { margin-top: auto; color: var(--color-primary); font-weight: 600; font-size: 0.92rem; }
+.landing-link-card-sm { padding: 1.1rem 1.2rem; gap: 0.6rem; }
+.landing-link-card-sm .landing-link-title { font-size: 1rem; margin-bottom: 0; }
+
+.landing-content h2 { font-size: 1.4rem; font-weight: 700; margin: 1.8rem 0 0.8rem; color: var(--color-text); }
+.landing-content h2:first-child { margin-top: 0; }
+.landing-content h3 { font-size: 1.15rem; font-weight: 700; margin: 1.4rem 0 0.6rem; }
+.landing-content ul { padding-left: 1.2rem; }
+.landing-content li { margin-bottom: 0.35rem; }
+.landing-content a { color: var(--color-primary); font-weight: 600; }
+
+.seo-breadcrumb .breadcrumb { font-size: 0.88rem; }
+.seo-breadcrumb .breadcrumb a { color: var(--color-primary); text-decoration: none; }
+.seo-breadcrumb .breadcrumb-item.active { color: var(--color-text-muted); }
+
+.faq-accordion { max-width: 920px; margin: 0 auto; }
+.faq-accordion .accordion-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm) !important;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  background: var(--color-surface);
+}
+.faq-accordion .accordion-header { margin: 0; }
+.faq-accordion .accordion-button {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+.faq-accordion .accordion-button:not(.collapsed) { color: var(--color-primary-dark); background: var(--color-surface-soft); }
+.faq-accordion .accordion-body { color: var(--color-text-muted); line-height: 1.7; }
+.clean-card .faq-accordion { max-width: none; }
+
+.footer-service-areas { font-size: 0.85rem; opacity: 0.9; }
+
+body.home-theme-dark .landing-link-card,
+body.home-theme-dark .landing-link-title,
+body.home-theme-dark .landing-content h2,
+body.home-theme-dark .landing-content h3,
+body.home-theme-dark .faq-accordion .accordion-button { color: #f2f7ff; }
+body.home-theme-dark .faq-accordion .accordion-item,
+body.home-theme-dark .faq-accordion .accordion-button { background: rgba(15, 27, 48, 0.85); border-color: rgba(120, 150, 200, 0.25); }
+body.home-theme-dark .faq-accordion .accordion-button:not(.collapsed) { background: rgba(40, 91, 255, 0.18); }
+body.home-theme-dark .faq-accordion .accordion-button::after { filter: invert(1); }
+body.home-theme-dark .faq-accordion .accordion-body { color: rgba(226, 236, 255, 0.78); }
