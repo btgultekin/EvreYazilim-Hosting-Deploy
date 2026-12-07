@@ -10,7 +10,7 @@
     const progressPercent = document.getElementById("evrePosUploadProgressPercent");
     const submitButton = form.querySelector('button[type="submit"]');
     const successMessage = form.getAttribute("data-success-message")
-        || "EvrePOS surumu basariyla kaydedildi.";
+        || "EvrePOS sürümü başarıyla kaydedildi.";
     const indexUrl = form.getAttribute("data-index-url") || "/Admin/EvrePosVersion";
 
     let uploading = false;
@@ -27,9 +27,9 @@
         }
         if (progressLabel && label) {
             progressLabel.textContent = label === "processing"
-                ? "Dosya alindi, surum kaydediliyor..."
+                ? "Dosya alındı, sürüm kaydediliyor..."
                 : label === "uploading"
-                    ? "Dosya yukleniyor..."
+                    ? "Dosya yükleniyor..."
                     : label;
         }
     };
@@ -70,7 +70,7 @@
 
         if (submitButton) {
             submitButton.innerHTML = busy
-                ? '<i class="fa-solid fa-spinner fa-spin me-2"></i>Yukleniyor...'
+                ? '<i class="fa-solid fa-spinner fa-spin me-2"></i>Yükleniyor...'
                 : '<i class="fa-solid fa-floppy-disk me-2"></i>Kaydet';
         }
     };
@@ -116,7 +116,7 @@
             return;
         }
 
-        // Progressive enhancement: XHR ile ayni endpoint'e multipart gonder.
+        // Progressive enhancement: XHR ile aynı endpoint'e multipart gönder.
         event.preventDefault();
 
         const formData = new FormData(form);
@@ -132,7 +132,7 @@
         xhr.upload.onprogress = (e) => {
             if (!e.lengthComputable || e.total <= 0) {
                 if (progressLabel) {
-                    progressLabel.textContent = "Dosya yukleniyor...";
+                    progressLabel.textContent = "Dosya yükleniyor...";
                 }
                 return;
             }
@@ -149,8 +149,8 @@
             const finalUrl = xhr.responseURL || action;
 
             if (xhr.status >= 200 && xhr.status < 300 && isIndexUrl(finalUrl)) {
-                setProgress(100, "Tamamlandi");
-                // Index HTML icindeki TempData toast'u korumak icin yaniti dogrudan bas.
+                setProgress(100, "Tamamlandı");
+                // Index HTML içindeki TempData toast'unu korumak için yanıtı doğrudan bas.
                 if (xhr.responseText) {
                     replaceDocumentWithResponse(xhr.responseText, finalUrl);
                     return;
@@ -162,26 +162,26 @@
             }
 
             if (xhr.status >= 200 && xhr.status < 300 && typeof xhr.responseText === "string" && xhr.responseText.length > 0) {
-                // Dogrulama hatasi: sunucu Create/Edit view dondurdu — mevcut akisi koru.
+                // Doğrulama hatası: sunucu Create/Edit görünümünü döndürdü; mevcut akışı koru.
                 replaceDocumentWithResponse(xhr.responseText, finalUrl);
                 return;
             }
 
             setFormBusy(false);
             hideProgress();
-            showToast("Surum kaydedilirken bir hata olustu.", "error");
+            showToast("Sürüm kaydedilirken bir hata oluştu.", "error");
         };
 
         xhr.onerror = () => {
             setFormBusy(false);
             hideProgress();
-            showToast("Baglanti hatasi. Lutfen tekrar deneyin.", "error");
+            showToast("Bağlantı hatası. Lütfen tekrar deneyin.", "error");
         };
 
         xhr.onabort = () => {
             setFormBusy(false);
             hideProgress();
-            showToast("Yukleme iptal edildi.", "warning");
+            showToast("Yükleme iptal edildi.", "warning");
         };
 
         xhr.send(formData);
