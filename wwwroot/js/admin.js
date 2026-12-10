@@ -32,12 +32,32 @@
         return;
     }
 
-    const close = () => sidebar.classList.remove("open");
+    const close = () => { sidebar.classList.remove("open"); syncLabel(); };
+    // Geniş ekranda menü sabit durur; hamburger onu gizler/gösterir ve tercih hatırlanır.
+    const desktop = window.matchMedia("(min-width: 1200px)");
+    const root = document.documentElement;
+    const syncLabel = () => {
+        if (!toggle) return;
+        const label = desktop.matches
+            ? (root.classList.contains("sidebar-collapsed") ? "Menüyü göster" : "Menüyü gizle")
+            : "Menüyü aç";
+        toggle.setAttribute("aria-label", label);
+        toggle.setAttribute("title", label);
+        toggle.setAttribute("aria-expanded", String(desktop.matches ? !root.classList.contains("sidebar-collapsed") : sidebar.classList.contains("open")));
+    };
 
     toggle?.addEventListener("click", (event) => {
         event.stopPropagation();
-        sidebar.classList.toggle("open");
+        if (desktop.matches) {
+            const collapsed = root.classList.toggle("sidebar-collapsed");
+            try { localStorage.setItem("ev-sidebar-collapsed", collapsed ? "1" : "0"); } catch (e) { }
+        } else {
+            sidebar.classList.toggle("open");
+        }
+        syncLabel();
     });
+    desktop.addEventListener?.("change", () => { close(); syncLabel(); });
+    syncLabel();
 
     document.querySelectorAll("[data-sidebar-close]").forEach((el) => el.addEventListener("click", close));
     document.addEventListener("keydown", (event) => {

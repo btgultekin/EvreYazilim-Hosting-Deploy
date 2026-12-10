@@ -963,3 +963,78 @@ body.admin-login-body { margin: 0; min-height: 100vh; font-family: var(--ev-font
 .validation-summary-valid { display: none !important; }
 /* Grid içindeki kartlarda boşluk gap ile verilir */
 .ev-form-main > .admin-card, .ev-form-side > .admin-card, .d-grid > .admin-card, .d-grid > .ev-form-actions { margin-top: 0 !important; }
+
+/* ---------- SEO bilgi ikonlari (_SeoInfo.cshtml) ---------- */
+.seo-info-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; margin-left: 6px; padding: 0;
+    border: 0; border-radius: 50%; background: transparent;
+    color: var(--ev-muted); font-size: .85rem; line-height: 1; vertical-align: -2px;
+    cursor: help; transition: color .15s, background-color .15s;
+}
+.seo-info-btn:hover, .seo-info-btn:focus-visible { background: rgba(var(--ev-primary-rgb), .1); color: var(--ev-primary); outline: none; }
+.seo-info-btn.is-critical { color: var(--ev-danger); }
+.seo-info-btn.is-high { color: var(--ev-warning); }
+.seo-info-btn.is-medium { color: var(--ev-info); }
+.seo-tooltip { --bs-tooltip-max-width: 360px; --bs-tooltip-bg: #1b2437; --bs-tooltip-opacity: 1; }
+.seo-tooltip .tooltip-inner { text-align: left; padding: 12px 14px; border-radius: 10px; box-shadow: var(--ev-shadow-lg); }
+.seo-tip p { margin: 0 0 6px; font-size: .8rem; line-height: 1.5; color: #dbe2ef; }
+.seo-tip p:last-child { margin-bottom: 0; }
+.seo-tip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: .85rem; color: #fff; }
+.seo-tip-level { flex: none; padding: 2px 8px; border-radius: 999px; font-size: .7rem; font-weight: 600; background: rgba(255,255,255,.12); color: #fff; }
+.seo-tip-level.is-critical { background: var(--ev-danger); }
+.seo-tip-level.is-high { background: var(--ev-warning); color: #1b2437; }
+.seo-tip-level.is-medium { background: var(--ev-info); }
+.seo-tip-level.is-low { background: #5b667a; }
+.seo-tip-hint { padding-top: 6px; border-top: 1px solid rgba(255,255,255,.12); color: #fff !important; }
+.seo-tip-hint i { color: #ffd166; margin-right: 4px; }
+
+/* ---------- SEO Excel aktarim ---------- */
+.seo-excel-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.seo-excel-card form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seo-import-errors { max-height: 260px; overflow: auto; margin: 8px 0 0; padding-left: 1.2rem; font-size: .85rem; }
+
+/* ---------- Blog editoru ---------- */
+.blog-seo-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .85rem; }
+.blog-seo-checks li { display: flex; gap: 8px; align-items: flex-start; }
+.blog-seo-checks li i { margin-top: 3px; }
+.blog-seo-checks .is-ok i { color: var(--ev-success); }
+.blog-seo-checks .is-bad i { color: var(--ev-warning); }
+.blog-title-input { font-size: 1.35rem; font-weight: 600; padding: .65rem .9rem; }
+.blog-status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--ev-muted); }
+.blog-status-dot.is-published { background: var(--ev-success); }
+.blog-status-dot.is-scheduled { background: var(--ev-info); }
+.blog-status-dot.is-draft { background: var(--ev-warning); }
+.blog-thumb { width: 64px; height: 44px; object-fit: cover; border-radius: 8px; background: var(--ev-surface-2); border: 1px solid var(--ev-border); flex: none; }
+
+/* Blog listesi: mobilde başlık sütunu ezilmesin, tablo yatay kaysın */
+.blog-post-table td:first-child { min-width: 260px; }
+.blog-post-table td:nth-child(2) { min-width: 120px; }
+
+/* Geniş ekranda menüyü gizle/göster (hamburger). Tercih localStorage'da tutulur. */
+@media (min-width: 1200px) {
+    .admin-menu-toggle { display: inline-grid; }
+    .admin-main { transition: margin-left .25s ease; }
+    html.sidebar-collapsed .admin-sidebar { transform: translateX(-100%); box-shadow: none; }
+    html.sidebar-collapsed .admin-main { margin-left: 0; }
+}
+
+/* Blog sayfası görünüm seçimi */
+.blog-layout-options { display: grid; gap: .75rem; }
+@media (min-width: 768px) { .blog-layout-options { grid-template-columns: 1fr 1fr; } }
+.blog-layout-option {
+    display: flex; align-items: center; gap: .9rem; height: 100%; margin: 0; padding: .85rem 1rem;
+    border: 1.5px solid var(--ev-border); border-radius: 12px; background: #fff; cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.blog-layout-option:hover { border-color: rgba(var(--ev-primary-rgb), .45); }
+.btn-check:checked + .blog-layout-option { border-color: var(--ev-primary); background: rgba(var(--ev-primary-rgb), .05); box-shadow: 0 0 0 3px rgba(var(--ev-primary-rgb), .12); }
+.btn-check:focus-visible + .blog-layout-option { outline: 2px solid var(--ev-primary); outline-offset: 2px; }
+.blog-layout-option strong { display: block; color: var(--ev-heading); font-size: .92rem; }
+.blog-layout-option small { display: block; color: var(--ev-muted); font-size: .78rem; line-height: 1.35; margin-top: .15rem; }
+.blog-layout-preview { flex: none; display: grid; gap: 4px; width: 64px; padding: 6px; border-radius: 8px; background: #f1f4fa; }
+.blog-layout-preview i { display: block; border-radius: 3px; background: #c9d3e4; }
+.blog-layout-preview.is-grid { grid-template-columns: 1fr 1fr 1fr; }
+.blog-layout-preview.is-grid i { height: 30px; background: linear-gradient(#9fb0c6 0 45%, #dde4ef 45%); }
+.blog-layout-preview.is-list i { height: 10px; background: linear-gradient(90deg, #9fb0c6 0 32%, #dde4ef 32%); }
+.btn-check:checked + .blog-layout-option .blog-layout-preview i { filter: hue-rotate(-10deg) saturate(1.6); }
